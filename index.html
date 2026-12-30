@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Study Planner: organiza tus tareas, materias y fechas de entrega.">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Study Planner inicio"><span class="brand-icon">✦</span> Study Planner</a>
+    <span class="today" id="today"></span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">TU ESPACIO DE ESTUDIO</p>
+        <h1>Organiza tus ideas.<br><span>Alcanza tus metas.</span></h1>
+        <p class="subtitle">Ten tus tareas y fechas importantes en un solo lugar.</p>
+      </div>
+      <div class="welcome-mark" aria-hidden="true">✎</div>
+    </section>
+
+    <section class="stats" aria-label="Resumen de tareas">
+      <article class="stat-card"><span class="stat-label">Tareas en total</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span class="stat-label">Por completar</span><strong id="pendingCount">0</strong></article>
+      <article class="stat-card"><span class="stat-label">Completadas</span><strong id="doneCount">0</strong></article>
+    </section>
+
+    <section class="workspace">
+      <section class="panel form-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">PLANIFICA</p><h2>Agregar tarea</h2></div>
+          <span class="heading-icon">＋</span>
+        </div>
+        <form id="taskForm">
+          <label for="taskTitle">Nombre de la tarea</label>
+          <input id="taskTitle" name="title" type="text" placeholder="Ej. Leer capítulo 3" maxlength="90" required>
+          <label for="subject">Materia</label>
+          <input id="subject" name="subject" type="text" placeholder="Ej. Historia" maxlength="45" required>
+          <div class="form-row">
+            <div>
+              <label for="dueDate">Fecha de entrega</label>
+              <input id="dueDate" name="dueDate" type="date" required>
+            </div>
+            <div>
+              <label for="priority">Prioridad</label>
+              <select id="priority" name="priority">
+                <option value="Normal">Normal</option>
+                <option value="Alta">Alta</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </div>
+          </div>
+          <button class="primary-btn" type="submit">＋ Agregar tarea</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel tasks-panel">
+        <div class="section-heading tasks-heading">
+          <div><p class="eyebrow">TU LISTA</p><h2>Mis tareas</h2></div>
+          <span class="task-total" id="visibleCount">0 tareas</span>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar tareas">
+          <button class="filter active" data-filter="all" type="button">Todas</button>
+          <button class="filter" data-filter="pending" type="button">Pendientes</button>
+          <button class="filter" data-filter="done" type="button">Completadas</button>
+        </div>
+        <div class="task-list" id="taskList">
+          <div class="empty-state"><span>✧</span><h3>Aún no hay tareas</h3><p>Agrega tu primera tarea para comenzar a organizarte.</p></div>
+        </div>
+      </section>
+    </section>
+    <footer>Hecho para estudiar con más claridad <span>✦</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
